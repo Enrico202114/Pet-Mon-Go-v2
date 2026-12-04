@@ -32,8 +32,9 @@ test("aceita token válido e identifica o tutor", () => {
 });
 
 test("recusa token com assinatura adulterada", () => {
-  const token = createToken(42);
-  const adulterado = token.slice(0, -1) + (token.endsWith("a") ? "b" : "a");
+  const [payload, assinatura] = createToken(42).split(".");
+  const primeiro = assinatura[0] === "a" ? "b" : "a";
+  const adulterado = `${payload}.${primeiro}${assinatura.slice(1)}`;
   const { res, nextChamado } = executar(adulterado);
   assert.equal(res.statusCode, 401);
   assert.equal(nextChamado, false);
