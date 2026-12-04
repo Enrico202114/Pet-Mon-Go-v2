@@ -32,8 +32,8 @@ export function handlers(resource) {
         const where = resource === "pets"
           ? { idtutor: req.tutorId }
           : req.query.idpet
-            ? { idpet: Number(req.query.idpet), pet: { idtutor: req.tutorId } }
-            : { pet: { idtutor: req.tutorId } };
+            ? { idpet: Number(req.query.idpet), pet: { is: { idtutor: req.tutorId } } }
+            : { pet: { is: { idtutor: req.tutorId } } };
         if (req.query.idpet && !(await petDoTutor(Number(req.query.idpet), req.tutorId))) return res.status(404).json({ message: "Pet não encontrado" });
         return res.json(await model.findMany({ where, orderBy: { [config.id]: "desc" } }));
       } catch (e) { return error(res, e); }
